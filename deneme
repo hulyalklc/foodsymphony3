@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Food Symphony Catering — İstanbul merkezli profesyonel catering hizmetleri. Özel davet, kurumsal etkinlik ve serpme kahvaltı menüleri."
+    />
+    <title>Food Symphony Catering</title>
+    <style>
+      :root {
+        --primary: #8c3a2f;
+        --secondary: #d1b89b;
+        --light: #faf7f3;
+        --dark: #3a2c23;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--light);
+        color: var(--dark);
+        line-height: 1.5;
+      }
+
+      header {
+        background: var(--primary);
+        color: white;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        display: inline-block;
+        width: 64px;
+        height: 64px;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      header .brand {
+        flex: 1;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+      header p {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.95;
+      }
+
+      nav {
+        background: var(--secondary);
+        padding: 10px;
+        text-align: center;
+      }
+      nav a {
+        margin: 0 12px;
+        color: var(--dark);
+        text-decoration: none;
+        font-weight: bold;
+      }
+      nav a:focus,
+      nav a:hover {
+        text-decoration: underline;
+        outline: 2px solid rgba(0, 0, 0, 0.08);
+        outline-offset: 3px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: var(--dark);
+      }
+      .hero .hero-media {
+        width: 100%;
+        height: 320px;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(1.05) contrast(0.98);
+      }
+      .hero .hero-content {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        padding: 12px 18px;
+        max-width: 90%;
+      }
+      .hero .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.25),
+          rgba(0, 0, 0, 0.35)
+        );
+        pointer-events: none;
+      }
+
+      .section {
+        padding: 24px 20px;
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .menu-item {
+        background: white;
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+      .menu-thumb {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      address {
+        font-style: normal;
+        margin-top: 12px;
+      }
+      a.contact-link {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a.contact-link:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: var(--primary);
+        color: white;
+      }
+
+      @media (min-width: 900px) {
+        .hero .hero-media {
+          height: 420px;
+        }
+        header h1 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header role="banner">
+      <div class="logo" aria-hidden="false">
+        <!-- Örnek: yerel dosya images/logo.png -> repo'ya yüklemeyi unutmayın -->
+        <img src="images/logo.png" alt="Food Symphony logo" />
+      </div>
+      <div class="brand">
+        <h1>Food Symphony Catering</h1>
+        <p>Lezzetin uyumla buluştuğu yer</p>
+      </div>
+    </header>
+
+    <nav role="navigation" aria-label="Ana menü">
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#menuler">Menüler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <!-- Responsive hero resmi: yerel kullanmak isterseniz kaynakları değiştirin (images/hero-*.jpg/webp) -->
+        <picture>
+          <!-- WebP tercihli -->
+          <source
+            type="image/webp"
+            srcset="images/hero-1200.webp 1200w, images/hero-800.webp 800w"
+            sizes="(min-width:900px) 100vw, 100vw"
+          />
+          <!-- Fallback JPEG (örnek uzak URL -> isterseniz kendi resminizi kullanın) -->
+          <source
+            type="image/jpeg"
+            srcset="
+              https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80 1200w,
+              https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80   800w
+            "
+            sizes="(min-width:900px) 100vw, 100vw"
+          />
+          <img
+            class="hero-media"
+            src="images/food-10.jpeg"
+            alt="Zengin sunumlu yemek tabakları"
+            loading="lazy"
+          />
+        </picture>
+        <div class="overlay" aria-hidden="true"></div>
+        <div class="hero-content" id="hero-title">
+          <h2 style="margin: 0.2rem 0">Profesyonel Catering Hizmetleri</h2>
+          <p style="margin: 0">
+            Özel günleriniz, organizasyonlarınız ve kurumsal etkinlikleriniz
+            için özenle hazırlanmış menüler.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="hakkimizda"
+        class="section"
+        aria-labelledby="hakkimizda-title"
+      >
+        <h2 id="hakkimizda-title">Hakkımızda</h2>
+       
+          Food Symphony olarak yıllardır profesyonel catering hizmeti veriyoruz.
+          Hijyenik mutfaklarımızda, taze ve kaliteli malzemelerle hazırlanan
+          özel menülerimizle misafirlerinize unutulmaz bir lezzet deneyimi
+          sunuyoruz.
+        </p>
+      </section>
+
+      <section id="menuler" class="section" aria-labelledby="menuler-title">
+        <h2 id="menuler-title">Popüler Menülerimiz</h2>
+        <div class="menu-grid" role="list">
+          <article class="menu-item" role="listitem" aria-labelledby="menu1">
+            <!-- Yerel dosya: images/menu-kahvalti.jpg -->
+            <img
+              class="menu-thumb"
+              src="images/food-2.jpeg.jpg"
+              loading="lazy"
+            />
+            <h3 id="menu1">Kahvaltı Menüsü</h3>
+            <style>
+.vertical-slider {
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  border-radius: 15px;
+}
+
+.vertical-slides {
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 12s infinite;
+}
+
+.vertical-slides img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* FOTOĞRAFLARIN DİKEY KAYMASI */
+@keyframes slideUp {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-300px); }
+  50% { transform: translateY(-600px); }
+  75% { transform: translateY(-900px); }
+  100% { transform: translateY(0); }
+}
+</style>
+
+<h2 style="text-align:center;">🍳 Kahvaltı Menüsü</h2>
+
+<div class="vertical-slider">
+  <div class="vertical-slides">
+    <img src="images/food-2.jpeg.jpg">
+    <img src="images/food-3.jpeg">
+    <img src="images/food-5.jpeg">
+    <img src="images/food-6.jpeg">
+    <img src="images/food-7.jpeg">
+    <img src="images/food-8.jpeg">
+    ">
+  </div>
+</div>
+
+            <p>
+              Geleneksel ve serpme kahvaltı seçenekleri — taze ürünlerle, kişiye
+              özel sunumlar.
+            </p>
+          </article>
+
+          <article class="menu-item" role="listitem" aria-labelledby="menu2">
+            <!-- Dış URL örneği (isteğe bağlı) -->
+            <img
+              class="menu-thumb"
+              src="images/food-4.jpeg"
+              alt="Özel davet tabağı — şık sunum"
+              loading="lazy"
+            />
+            <h3 id="menu2">Özel Davet Menüsü</h3>
+            <style>
+.vertical-slider {
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  border-radius: 15px;
+}
+
+.vertical-slides {
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 12s infinite;
+}
+
+.vertical-slides img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* FOTOĞRAFLARIN DİKEY KAYMASI */
+@keyframes slideUp {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-300px); }
+  50% { transform: translateY(-600px); }
+  75% { transform: translateY(-900px); }
+  100% { transform: translateY(0); }
+}
+</style>
+
+<h2 style="text-align:center;">🍳 Kahvaltı Menüsü</h2>
+
+<div class="vertical-slider">
+  <div class="vertical-slides">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti1.jpg">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti2.jpg">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti3.jpg">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti4.jpg">
+  </div>
+</div>
+
+            <p>
+              Misafirlerinize şık ve lezzetli seçenekler — meze, ana yemek ve
+              tatlı alternatifleri.
+            </p>
+          </article>
+
+          <article class="menu-item" role="listitem" aria-labelledby="menu3">
+            <img
+              class="menu-thumb"
+              src="images/food-7.jpeg"
+              alt="Kurumsal yemek servisi — paketlenmiş tabaklar"
+              loading="lazy"
+            />
+            <h3 id="menu3">Kurumsal Menü</h3>
+            <style>
+.vertical-slider {
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  border-radius: 15px;
+}
+
+.vertical-slides {
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 12s infinite;
+}
+
+.vertical-slides img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* FOTOĞRAFLARIN DİKEY KAYMASI */
+@keyframes slideUp {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-300px); }
+  50% { transform: translateY(-600px); }
+  75% { transform: translateY(-900px); }
+  100% { transform: translateY(0); }
+}
+</style>
+
+<h2 style="text-align:center;">🍳 Kahvaltı Menüsü</h2>
+
+<div class="vertical-slider">
+  <div class="vertical-slides">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti1.jpg">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti2.jpg">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti3.jpg">
+    <img src="https://raw.githubusercontent.com/hulyalklc/foodsymphony/main/kahvalti4.jpg">
+  </div>
+</div>
+
+            <p>
+              Toplantı, seminer ve etkinlikler için pratik ve doyurucu menüler.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="iletisim" class="section" aria-labelledby="iletisim-title">
+        <h2 id="iletisim-title">İletişim</h2>
+        <address>
+          <div>
+            📍 İstinye, Değirmen Sokağı No:6, 34460 Sarıyer/İstanbul / Türkiye
+          </div>
+          <div>
+            📞
+            <a class="contact-link" href="tel:+905xxxxxxxxx"
+              >+90 0537 623 89 22</a
+            >
+          </div>
+          <div>
+            📧
+            <a class="contact-link" href="mailto:info@foodsymphony.com.tr"
+              >info@foodsymphony.com.tr</a
+            >
+          </div>
+        </address>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      © <span id="year">2025</span> Food Symphony Catering
+    </footer>
+  </body>
+</html>
